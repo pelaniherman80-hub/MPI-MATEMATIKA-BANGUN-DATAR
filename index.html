@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dunia Bangun Datar - Media Pembelajaran Interaktif SD</title>
+    <!-- Google Fonts: Fredoka & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Sparkles / Decorative Elements -->
+    <div class="decorations">
+        <div class="shape-dec square"></div>
+        <div class="shape-dec circle"></div>
+        <div class="shape-dec triangle"></div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-logo" id="btn-logo-home">
+            <span class="logo-icon">📐</span>
+            <h1 class="logo-text">Dunia <span>Bangun Datar</span></h1>
+        </div>
+        <nav class="nav-links">
+            <button class="nav-btn active" data-target="home"><span class="btn-emoji">🏠</span> Beranda</button>
+            <button class="nav-btn" data-target="learn"><span class="btn-emoji">📐</span> Belajar</button>
+            <button class="nav-btn" data-target="play"><span class="btn-emoji">🎮</span> Bermain</button>
+            <button class="nav-btn" data-target="quiz"><span class="btn-emoji">📝</span> Kuis</button>
+        </nav>
+        <div class="sound-toggle-container">
+            <button id="btn-sound-toggle" class="sound-btn" title="Aktifkan/Matikan Suara">🔊</button>
+        </div>
+    </header>
+
+    <!-- Main Content Containers -->
+    <main class="app-container">
+
+        <!-- 1. BERANDA (HOME) -->
+        <section id="page-home" class="page-section active">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="badge">Kelas 4 - 6 Sekolah Dasar</span>
+                    <h2 class="hero-title">Ayo Petualang! Jelajahi Dunia <span>Bangun Datar</span></h2>
+                    <p class="hero-desc">Temukan rahasia di balik bentuk-bentuk yang ada di sekitarmu. Belajar dengan cara bermain, kumpulkan skor, dan dapatkan Sertifikat Detektif Bangun Datar!</p>
+                    <div class="hero-cta">
+                        <button class="cta-btn primary" id="btn-start-learning">
+                            <span class="btn-emoji">🚀</span> Mulai Belajar!
+                        </button>
+                        <button class="cta-btn secondary" id="btn-start-playing">
+                            <span class="btn-emoji">🎮</span> Bermain Game
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-mascot-area">
+                    <div class="mascot-card">
+                        <!-- Custom SVG Mascot "Boni si Bot" -->
+                        <svg id="mascot-svg" class="floating-animation" viewBox="0 0 200 200" width="200" height="200">
+                            <!-- Mascot Head -->
+                            <rect x="50" y="40" width="100" height="90" rx="25" fill="#FF8E9E" />
+                            <rect x="55" y="45" width="90" height="80" rx="20" fill="#FFA3B1" />
+                            <!-- Eyes -->
+                            <circle cx="85" cy="80" r="10" fill="#2E3A59" />
+                            <circle cx="115" cy="80" r="10" fill="#2E3A59" />
+                            <circle cx="88" cy="77" r="4" fill="white" />
+                            <circle cx="118" cy="77" r="4" fill="white" />
+                            <!-- Rosy Cheeks -->
+                            <circle cx="73" cy="95" r="7" fill="#FF5E7E" opacity="0.6" />
+                            <circle cx="127" cy="95" r="7" fill="#FF5E7E" opacity="0.6" />
+                            <!-- Mouth -->
+                            <path d="M 90 100 Q 100 112 110 100" stroke="#2E3A59" stroke-width="4" fill="none" stroke-linecap="round" />
+                            <!-- Antennas -->
+                            <line x1="100" y1="40" x2="100" y2="15" stroke="#FF5E7E" stroke-width="6" stroke-linecap="round" />
+                            <circle cx="100" cy="15" r="10" fill="#FFC93C" />
+                            <!-- Body/Stand -->
+                            <rect x="85" y="130" width="30" height="25" fill="#4D96FF" rx="5" />
+                            <ellipse cx="100" cy="160" rx="40" ry="12" fill="#6BCB77" />
+                        </svg>
+                        <div class="mascot-bubble">
+                            <p id="mascot-speech">Hai! Aku <strong>Boni</strong>. Aku akan menemanimu belajar matematika hari ini. Siap menjadi pintar?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Quick Link Cards -->
+            <div class="features-grid">
+                <div class="feature-card" data-target="learn">
+                    <div class="feature-icon bg-mint">📐</div>
+                    <h3>Modul Belajar</h3>
+                    <p>Geser ukuran sesukamu dan lihat rumus luas & keliling terhitung otomatis!</p>
+                </div>
+                <div class="feature-card" data-target="play">
+                    <div class="feature-icon bg-lavender">🎮</div>
+                    <h3>Arena Bermain</h3>
+                    <p>Mainkan tebak benda dan cari bangun datar tersembunyi yang menyenangkan!</p>
+                </div>
+                <div class="feature-card" data-target="quiz">
+                    <div class="feature-icon bg-yellow">📝</div>
+                    <h3>Uji Kuis</h3>
+                    <p>Uji pengetahuanmu, kumpulkan lencana, dan klaim sertifikat belajarmu!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MODUL BELAJAR (LEARN) -->
+        <section id="page-learn" class="page-section">
+            <div class="section-header">
+                <h2>📐 Pojok Belajar Bangun Datar</h2>
+                <p>Klik salah satu bangun datar di bawah ini untuk bereksperimen dengan ukuran dan melihat rumusnya!</p>
+            </div>
+
+            <div class="learn-layout">
+                <!-- Sidebar Selector -->
+                <aside class="shapes-sidebar">
+                    <button class="shape-selector active" data-shape="persegi">
+                        <span class="shape-icon square-icon"></span>
+                        Persegi
+                    </button>
+                    <button class="shape-selector" data-shape="persegi-panjang">
+                        <span class="shape-icon rectangle-icon"></span>
+                        Persegi Panjang
+                    </button>
+                    <button class="shape-selector" data-shape="segitiga">
+                        <span class="shape-icon triangle-icon"></span>
+                        Segitiga Siku-Siku
+                    </button>
+                    <button class="shape-selector" data-shape="lingkaran">
+                        <span class="shape-icon circle-icon"></span>
+                        Lingkaran
+                    </button>
+                    <button class="shape-selector" data-shape="jajar-genjang">
+                        <span class="shape-icon parallelogram-icon"></span>
+                        Jajar Genjang
+                    </button>
+                    <button class="shape-selector" data-shape="trapesium">
+                        <span class="shape-icon trapezoid-icon"></span>
+                        Trapesium
+                    </button>
+                </aside>
+
+                <!-- Interactive Playground Workspace -->
+                <article class="playground-workspace">
+                    <div class="playground-top">
+                        <!-- Visual representation container -->
+                        <div class="visualizer-container">
+                            <h3 id="visualizer-title">Visualisasi Dinamis</h3>
+                            <div class="svg-wrapper">
+                                <svg id="shape-visualizer" viewBox="0 0 300 300">
+                                    <!-- Rendered dynamically by learning.js -->
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Controls and Real-time Calculator -->
+                        <div class="controls-container">
+                            <h3>⚙️ Atur Ukuran</h3>
+                            <div id="sliders-container">
+                                <!-- Sliders generated by learning.js based on shape -->
+                            </div>
+
+                            <div class="calculator-card">
+                                <h3>📊 Perhitungan Langsung</h3>
+                                <div class="calc-results">
+                                    <div class="calc-item">
+                                        <span class="calc-label">Keliling (\(K\)):</span>
+                                        <span class="calc-val-container">
+                                            <span class="calc-formula" id="keliling-formula-step"></span>
+                                            <span class="calc-value" id="keliling-value">0 cm</span>
+                                        </span>
+                                    </div>
+                                    <div class="calc-item">
+                                        <span class="calc-label">Luas (\(L\)):</span>
+                                        <span class="calc-val-container">
+                                            <span class="calc-formula" id="luas-formula-step"></span>
+                                            <span class="calc-value" id="luas-value">0 cm²</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shape Information & Properties -->
+                    <div class="shape-details-grid">
+                        <div class="details-card info-card">
+                            <h3>🔍 Sifat & Ciri-Ciri</h3>
+                            <ul id="shape-properties-list">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                        <div class="details-card formula-card">
+                            <h3>📖 Rumus Bangun Datar</h3>
+                            <div class="formula-box">
+                                <p><strong>Rumus Keliling (\(K\)):</strong></p>
+                                <code id="formula-keliling-text">K = 4 × s</code>
+                            </div>
+                            <div class="formula-box">
+                                <p><strong>Rumus Luas (\(L\)):</strong></p>
+                                <code id="formula-luas-text">L = s × s</code>
+                            </div>
+                        </div>
+                        <div class="details-card examples-card">
+                            <h3>🏠 Benda di Sekitar Kita</h3>
+                            <div class="examples-flex" id="shape-examples-container">
+                                <!-- Populated dynamically with SVG cards -->
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. ARENA BERMAIN (PLAY) -->
+        <section id="page-play" class="page-section">
+            <div class="section-header">
+                <h2>🎮 Arena Bermain Edukatif</h2>
+                <p>Belajar sambil bersenang-senang! Pilih game yang ingin kamu mainkan di bawah ini.</p>
+            </div>
+
+            <!-- Game Selection Panel -->
+            <div class="games-menu" id="games-selection-panel">
+                <div class="game-card" id="card-game-drag">
+                    <div class="game-badge">Game 1</div>
+                    <div class="game-card-icon">📥</div>
+                    <h3>Detektif Bangun Datar</h3>
+                    <p>Bantu mengelompokkan benda-benda rumah tangga ke dalam wadah bangun datar yang tepat!</p>
+                    <button class="play-btn">Mulai Bermain</button>
+                </div>
+                <div class="game-card" id="card-game-hunter">
+                    <div class="game-badge">Game 2</div>
+                    <div class="game-card-icon">🔍</div>
+                    <h3>Pemburu Bangun</h3>
+                    <p>Temukan dan klik objek bangun datar yang tersembunyi pada gambar pemandangan Boni!</p>
+                    <button class="play-btn">Mulai Mencari</button>
+                </div>
+            </div>
+
+            <!-- GAME 1: DRAG AND DROP -->
+            <div class="game-workspace hidden" id="workspace-game-drag">
+                <div class="game-header">
+                    <button class="btn-back-games">⬅️ Menu Game</button>
+                    <h3>📥 Detektif Bangun Datar</h3>
+                    <div class="game-score">Skor: <span id="drag-score">0</span>/6</div>
+                </div>
+                <div class="game-instruction">
+                    Geser gambar benda di bawah ini dan lepaskan ke kotak bangun datar yang cocok!
+                </div>
+
+                <div class="drag-game-container">
+                    <!-- Items to Drag -->
+                    <div class="draggable-items-area" id="draggable-items-container">
+                        <!-- Draggable items loaded dynamically -->
+                    </div>
+
+                    <!-- Target Droppable Baskets -->
+                    <div class="droppable-targets-area" id="droppable-targets-container">
+                        <!-- Droppable targets loaded dynamically -->
+                    </div>
+                </div>
+
+                <div class="game-feedback-toast hidden" id="drag-feedback-toast">
+                    <span id="drag-feedback-emoji">🌟</span>
+                    <span id="drag-feedback-text">Hebat! Kamu benar.</span>
+                </div>
+
+                <div class="game-success-overlay hidden" id="drag-success-overlay">
+                    <div class="success-content">
+                        <h2>🎉 Luar Biasa! 🎉</h2>
+                        <p>Kamu berhasil merapikan semua benda ke tempatnya!</p>
+                        <div class="score-summary">Skor Akhir: <span id="drag-final-score">6/6</span></div>
+                        <div class="success-buttons">
+                            <button id="btn-replay-drag" class="cta-btn primary">Main Lagi</button>
+                            <button class="btn-back-games cta-btn secondary">Menu Game</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME 2: SHAPE HUNTER -->
+            <div class="game-workspace hidden" id="workspace-game-hunter">
+                <div class="game-header">
+                    <button class="btn-back-games">⬅️ Menu Game</button>
+                    <h3>🔍 Pemburu Bangun</h3>
+                    <div class="hunter-stats">
+                        <div class="hunter-target">Cari: <span id="hunter-target-name">Segitiga</span> (<span id="hunter-target-found">0</span>/<span id="hunter-target-total">3</span>)</div>
+                        <div class="hunter-score">Skor: <span id="hunter-score-val">0</span></div>
+                    </div>
+                </div>
+                <div class="game-instruction">
+                    Klik bentuk <strong id="hunter-instruction-shape">Segitiga</strong> yang kamu temukan pada gambar pemandangan di bawah ini!
+                </div>
+
+                <div class="hunter-game-layout">
+                    <!-- Interactive SVG Canvas containing landscape -->
+                    <div class="hunter-canvas-container">
+                        <svg id="hunter-svg-canvas" viewBox="0 0 600 400">
+                            <!-- Sky -->
+                            <rect x="0" y="0" width="600" height="280" fill="#E3F2FD" />
+                            <!-- Grass/Ground -->
+                            <rect x="0" y="280" width="600" height="120" fill="#81C784" />
+                            <!-- Pond (Ellipse) -->
+                            <ellipse cx="480" cy="340" rx="80" ry="35" fill="#4FC3F7" class="hunt-item" data-shape="lingkaran" data-name="Kolam Air" />
+
+                            <!-- HOUSE -->
+                            <!-- House Base (Rectangle) -->
+                            <rect x="120" y="180" width="160" height="120" fill="#FFCC80" stroke="#FFB74D" stroke-width="3" class="hunt-item" data-shape="persegi-panjang" data-name="Dinding Rumah" />
+                            <!-- Roof (Triangle) -->
+                            <polygon points="100,180 200,90 300,180" fill="#E57373" stroke="#EF5350" stroke-width="3" class="hunt-item" data-shape="segitiga" data-name="Atap Rumah" />
+                            <!-- Door (Rectangle) -->
+                            <rect x="180" y="220" width="40" height="80" fill="#8D6E63" class="hunt-item" data-shape="persegi-panjang" data-name="Pintu Rumah" />
+                            <!-- Door Knob (Circle) -->
+                            <circle cx="212" cy="260" r="4" fill="#FFD54F" class="hunt-item" data-shape="lingkaran" data-name="Gagang Pintu" />
+                            <!-- Window 1 (Square) -->
+                            <rect x="140" y="200" width="30" height="30" fill="#FFF59D" stroke="#FFF176" stroke-width="2" class="hunt-item" data-shape="persegi" data-name="Jendela Kiri" />
+                            <!-- Window 2 (Square) -->
+                            <rect x="230" y="200" width="30" height="30" fill="#FFF59D" stroke="#FFF176" stroke-width="2" class="hunt-item" data-shape="persegi" data-name="Jendela Kanan" />
+
+                            <!-- SUN (Circle + Rays) -->
+                            <circle cx="500" cy="80" r="35" fill="#FFF176" class="hunt-item" data-shape="lingkaran" data-name="Matahari" />
+
+                            <!-- TREE -->
+                            <!-- Tree Trunk (Rectangle) -->
+                            <rect x="375" y="220" width="20" height="80" fill="#A1887F" class="hunt-item" data-shape="persegi-panjang" data-name="Batang Pohon" />
+                            <!-- Tree Leaves (Triangle 1 - Bottom) -->
+                            <polygon points="330,220 385,150 440,220" fill="#4CAF50" class="hunt-item" data-shape="segitiga" data-name="Daun Pohon Bawah" />
+                            <!-- Tree Leaves (Triangle 2 - Middle) -->
+                            <polygon points="340,165 385,100 430,165" fill="#66BB6A" class="hunt-item" data-shape="segitiga" data-name="Daun Pohon Tengah" />
+                            <!-- Tree Leaves (Triangle 3 - Top) -->
+                            <polygon points="350,115 385,60 420,115" fill="#81C784" class="hunt-item" data-shape="segitiga" data-name="Daun Pohon Atas" />
+
+                            <!-- TRUCK -->
+                            <!-- Cabin (Square) -->
+                            <rect x="40" y="240" width="40" height="40" fill="#4FC3F7" class="hunt-item" data-shape="persegi" data-name="Kepala Truk" />
+                            <!-- Cargo (Rectangle) -->
+                            <rect x="80" y="220" width="80" height="60" fill="#9575CD" class="hunt-item" data-shape="persegi-panjang" data-name="Bak Truk" />
+                            <!-- Wheel 1 (Circle) -->
+                            <circle cx="60" cy="290" r="12" fill="#424242" class="hunt-item" data-shape="lingkaran" data-name="Roda Depan" />
+                            <circle cx="60" cy="290" r="5" fill="#E0E0E0" />
+                            <!-- Wheel 2 (Circle) -->
+                            <circle cx="130" cy="290" r="12" fill="#424242" class="hunt-item" data-shape="lingkaran" data-name="Roda Belakang" />
+                            <circle cx="130" cy="290" r="5" fill="#E0E0E0" />
+                        </svg>
+                    </div>
+
+                    <!-- Sidebar showing shapes to find and helper progress -->
+                    <div class="hunter-checklist-container">
+                        <h3>📋 Daftar Target Temuan:</h3>
+                        <div class="checklist-items" id="hunter-checklist-items">
+                            <!-- Filled dynamically by games.js -->
+                        </div>
+                        <div class="hunter-mascot-tip">
+                            <span class="tip-avatar">🤖</span>
+                            <div class="tip-text">Klik benda di gambar sesuai target aktif untuk menemukan mereka!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-success-overlay hidden" id="hunter-success-overlay">
+                    <div class="success-content">
+                        <h2>🎉 Detektif Pemandangan Handal! 🎉</h2>
+                        <p>Kamu berhasil menemukan semua bangun datar tersembunyi dengan sempurna!</p>
+                        <div class="score-summary">Nilai Pencarian: <span id="hunter-final-score">100</span></div>
+                        <div class="success-buttons">
+                            <button id="btn-replay-hunter" class="cta-btn primary">Main Lagi</button>
+                            <button class="btn-back-games cta-btn secondary">Menu Game</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KUIS EVALUASI (QUIZ) -->
+        <section id="page-quiz" class="page-section">
+            <div class="section-header">
+                <h2>📝 Kuis Uji Pemahaman</h2>
+                <p>Jawablah 10 pertanyaan di bawah ini untuk menguji kemampuanmu tentang bangun datar!</p>
+            </div>
+
+            <!-- Quiz Lobby Screen -->
+            <div class="quiz-lobby-card" id="quiz-lobby">
+                <div class="lobby-icon">🏆</div>
+                <h3>Siap Mengikuti Tantangan?</h3>
+                <p>Kamu akan menjawab 10 pertanyaan acak tentang bangun datar, ciri-cirinya, serta perhitungan rumus dasar.</p>
+                <div class="rules-box">
+                    <h4>Aturan Kuis:</h4>
+                    <ul>
+                        <li>Setiap jawaban benar memberikan nilai 10 poin.</li>
+                        <li>Kamu bisa melihat umpan balik langsung setelah memilih jawaban.</li>
+                        <li>Dapatkan skor minimal 70 untuk berhak mengklaim Sertifikat Detektif!</li>
+                    </ul>
+                </div>
+                <button class="cta-btn primary large-btn" id="btn-start-quiz-play">
+                    🚀 Mulai Kuis Sekarang!
+                </button>
+            </div>
+
+            <!-- Active Quiz Screen -->
+            <div class="quiz-play-card hidden" id="quiz-play-screen">
+                <div class="quiz-bar-header">
+                    <div class="quiz-progress-text">Soal <span id="quiz-current-num">1</span> dari <span id="quiz-total-num">10</span></div>
+                    <div class="quiz-score-indicator">Skor: <span id="quiz-current-score">0</span></div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar-container">
+                    <div class="progress-fill" id="quiz-progress-fill" style="width: 10%;"></div>
+                </div>
+
+                <!-- Question Area -->
+                <div class="question-container">
+                    <h3 id="quiz-question-text">Berapakah jumlah sudut siku-siku pada bangun persegi?</h3>
+                    <div class="question-media-wrapper" id="quiz-media-container">
+                        <!-- Contains SVG illustration representing the question if any -->
+                    </div>
+                </div>
+
+                <!-- Answer Choices Grid -->
+                <div class="choices-grid" id="quiz-choices-container">
+                    <!-- Choice buttons generated dynamically -->
+                </div>
+
+                <!-- Footer with Mascot Reaction & Next Button -->
+                <div class="quiz-footer-row">
+                    <div class="mascot-quiz-reaction" id="quiz-mascot-reaction-box">
+                        <span class="mascot-react-face" id="quiz-mascot-avatar">🤖</span>
+                        <div class="mascot-react-bubble" id="quiz-mascot-speech">Semangat! Pilih jawaban terbaikmu ya!</div>
+                    </div>
+                    <button class="cta-btn primary hidden" id="btn-next-question">
+                        Soal Berikutnya ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen -->
+            <div class="quiz-result-card hidden" id="quiz-result-screen">
+                <div class="result-celebration">
+                    <span class="celebration-emoji" id="result-emoji">🎉</span>
+                    <h3 id="result-title">Selamat! Kamu Lulus!</h3>
+                    <p id="result-desc">Kamu memperoleh skor yang luar biasa dan membuktikan pengetahuanmu di dunia bangun datar.</p>
+                </div>
+
+                <div class="score-display-card">
+                    <div class="score-circle">
+                        <span class="score-num" id="result-score-val">90</span>
+                        <span class="score-label">Skor Akhir</span>
+                    </div>
+                    <div class="result-stats">
+                        <p>Benar: <strong id="result-correct-count" class="txt-success">9</strong></p>
+                        <p>Salah: <strong id="result-wrong-count" class="txt-danger">1</strong></p>
+                    </div>
+                </div>
+
+                <!-- Certificate Claim Area -->
+                <div class="certificate-claim-section hidden" id="claim-cert-section">
+                    <h3>🏆 Klaim Sertifikat Detektif Bangun Datar</h3>
+                    <p>Masukkan namamu di bawah ini untuk dicetak pada sertifikat prestasimu!</p>
+                    <div class="claim-input-group">
+                        <input type="text" id="student-name-input" placeholder="Tulis nama lengkapmu disini..." maxlength="30">
+                        <button class="cta-btn primary" id="btn-generate-certificate">Buat Sertifikat</button>
+                    </div>
+                </div>
+
+                <div class="claim-failed-section hidden" id="claim-failed-section">
+                    <p>Waduh, skormu masih di bawah 70. Jangan berkecil hati ya! Ulangi kuis sekali lagi dan dapatkan sertifikatmu!</p>
+                </div>
+
+                <div class="result-buttons-row">
+                    <button id="btn-restart-quiz" class="cta-btn primary">Ulangi Kuis</button>
+                    <button id="btn-result-home" class="cta-btn secondary">Kembali ke Beranda</button>
+                </div>
+            </div>
+
+            <!-- Certificate Viewer Screen -->
+            <div class="quiz-cert-card hidden" id="quiz-cert-screen">
+                <h3>📜 Sertifikat Detektif Bangun Datar</h3>
+                <p>Berikut sertifikat kelulusanmu! Kamu bisa mengunduh sertifikat ini untuk dipamerkan ke guru dan orang tua.</p>
+
+                <!-- HTML5 Canvas for Certificate -->
+                <div class="canvas-wrapper">
+                    <canvas id="certificate-canvas" width="800" height="560"></canvas>
+                </div>
+
+                <div class="cert-buttons-row">
+                    <button id="btn-download-certificate" class="cta-btn primary">📥 Unduh Gambar (PNG)</button>
+                    <button id="btn-print-certificate" class="cta-btn secondary">🖨️ Cetak / Print</button>
+                    <button id="btn-cert-back-quiz" class="cta-btn outline">Kembali ke Kuis</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 Dunia Bangun Datar - Media Pembelajaran Interaktif Matematika SD. Dibuat dengan 💖 untuk Anak Indonesia.</p>
+    </footer>
+
+    <!-- App JavaScript Files -->
+    <script src="app.js"></script>
+    <script src="learning.js"></script>
+    <script src="games.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
